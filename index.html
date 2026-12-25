@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="圣诞树" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ctext%20x%3D'32'%20y%3D'54'%20font-size%3D'54'%20text-anchor%3D'middle'%3E%26%23127876%3B%3C%2Ftext%3E%3C%2Fsvg%3E" />
-<title>璀璨圣诞树 · Merry Christmas</title>
+<title>miss wu 专属</title>
 <style>
 @font-face {
   font-family: 'Cormorant Garamond';
@@ -479,11 +479,31 @@ canvas { touch-action: none; -webkit-touch-callout: none; }
   var c = { touch: 0, ptr: 0, cm: 0 };
   window.__dbg = c;
   function zset(v) { try { if (window.__holdOK && window.__setZ) window.__setZ(function (j) { return Object.assign({}, j, { gesture: v }); }); } catch (e) {} }
-  addEventListener('pointerdown', function () { var t=Date.now(); var dbl=window.__lastUp&&(t-window.__lastUp)<450; window.__lastDown=dbl?t:0; if(dbl){ c.ptr++; zset('PINCH'); } else { zset('HOVER'); } }, true);
-   addEventListener('pointerup', function () { window.__lastUp=Date.now(); if(window.__lastDown&&(Date.now()-window.__lastDown)>300){ var bs=document.querySelectorAll('button'); for(var i=0;i<bs.length;i++){ if((bs[i].textContent||'').indexOf('回忆相册')>=0){ bs[i].click(); break; } } } window.__lastDown=0; zset('HOVER'); }, true);
+  /* unified double-press: 500ms window between releases counts as double; hold >300ms on the 2nd press toggles album. pointer + touch share one path, deduped within 80ms so double-firing devices behave identically. */
+  function down() {
+    var t = Date.now();
+    if (window.__lastFire && t - window.__lastFire < 80) return;
+    window.__lastFire = t;
+    var dbl = window.__lastUp && (t - window.__lastUp) < 500;
+    if (dbl) { window.__lastDown = t; c.ptr++; zset('PINCH'); }
+    else { window.__lastDown = 0; zset('HOVER'); }
+  }
+  function up() {
+    var t = Date.now();
+    if (window.__lastUpFire && t - window.__lastUpFire < 80) return;
+    window.__lastUpFire = t;
+    window.__lastUp = t;
+    if (window.__lastDown && (t - window.__lastDown) > 300) {
+      var bs = document.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) { if ((bs[i].textContent || '').indexOf('回忆相册') >= 0) { bs[i].click(); break; } }
+    }
+    window.__lastDown = 0; zset('HOVER');
+  }
+  addEventListener('pointerdown', down, true);
+  addEventListener('pointerup', up, true);
   addEventListener('pointercancel', function () { zset('HOVER'); }, true);
-  addEventListener('touchstart', function () { c.touch++; zset('PINCH'); }, true);
-  addEventListener('touchend', function () { zset('HOVER'); }, true);
+  addEventListener('touchstart', function () { c.touch++; down(); }, true);
+  addEventListener('touchend', up, true);
   addEventListener('touchcancel', function () { zset('HOVER'); }, true);
   addEventListener('contextmenu', function (e) { c.cm++; e.preventDefault(); }, true);
   var tag = navigator.userAgent.indexOf('MicroMessenger') >= 0 ? '微信' : (/iPhone|iPad/.test(navigator.userAgent) ? 'iOS-Safari' : '桌面');
@@ -5069,7 +5089,7 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
   function fill(html){ var r=document.getElementById('root'); if(r && r.childElementCount===0){ r.innerHTML=html; } }
   var box='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#070b18;color:#f0d9a8;font-family:system-ui;text-align:center;padding:24px;box-sizing:border-box';
   window.addEventListener('error',function(e){ fill('<div style="'+box+'"><div style="font-size:20px">Merry Christmas</div><div style="font-size:11px;opacity:.75;max-width:80vw;word-break:break-all">JS: '+(e.message||'error')+'</div></div>'); });
-  setTimeout(function(){ fill('<div style="'+box+'"><div style="font-size:20px">Merry Christmas</div><div style="font-size:12px;opacity:.7">璀璨圣诞树 · 资源加载中…</div></div>'); },4000);
+  setTimeout(function(){ fill('<div style="'+box+'"><div style="font-size:20px">Merry Christmas</div><div style="font-size:12px;opacity:.7">miss wu 专属 · 资源加载中…</div></div>'); },4000);
   setTimeout(function(){ var o=document.querySelector('[class*="z-[100]"]'); if(o){ o.style.opacity='0'; o.style.pointerEvents='none'; } },6000);
   function playA(a){ a.loop=true; if(a.muted){ a.muted=false; } if(a.paused){ var p=a.play(); if(p&&p.catch){ p.catch(function(){ setTimeout(function(){ try{ a.play().catch(function(){}); }catch(e){} },400); }); } } }
   function kick(){ var a=window.__christmasAudio||document.querySelector('audio'); if(a){ playA(a); return; } if(!window.__retry){ window.__retry=1; var n=0; (function lp(){ var a2=window.__christmasAudio||document.querySelector('audio'); if(a2){ playA(a2); window.__retry=0; return; } if(++n<25){ setTimeout(lp,300); } else { window.__retry=0; } })(); } }
