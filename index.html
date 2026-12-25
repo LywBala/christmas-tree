@@ -457,11 +457,11 @@ canvas { touch-action: none; -webkit-touch-callout: none; }
 })();
 </script>
 <style>/* iPhone15 (393px) text bump */ .text-\[8px\]{font-size:10px!important}.text-\[9px\]{font-size:11px!important}.text-\[10px\]{font-size:12px!important}.text-\[11px\]{font-size:13px!important}.text-xs{font-size:13px!important}.text-\[7px\]{font-size:7px!important}</style>
-<div id="root"><div id="boot" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#8b93a7;font-family:system-ui,sans-serif;font-size:clamp(15px,3.8vw,17px);line-height:1.9;padding:0 28px;gap:10px;"><a style="display:inline-block;margin:0 0 14px;padding:11px 22px;border:1px solid rgba(212,176,106,.4);border-radius:999px;color:rgba(240,217,168,.7);font-size:14px;font-family:system-ui;text-decoration:none" href="https://lywbala.github.io/christmas-tree/">进入在线版 ▶</a><br>正在点亮圣诞树…<br><span style="opacity:.65;font-size:13px">若一直停在这行字：预览器没执行脚本 —— 点右上角 ··· → 在浏览器打开（Safari 直接玩，断网也行）；或点下方按钮进在线版（需联网）</span></div></div>
+<div id="root"><div id="boot" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#8b93a7;font-family:system-ui,sans-serif;font-size:clamp(15px,3.8vw,17px);line-height:1.9;padding:0 28px;gap:10px;"><a style="display:inline-block;margin:0 0 14px;padding:11px 22px;border:1px solid rgba(212,176,106,.4);border-radius:999px;color:rgba(240,217,168,.7);font-size:14px;font-family:system-ui;text-decoration:none" href="https://lywbala.github.io/christmas-tree/">你的圣诞树 ▶</a></div></div>
 <script>
 (function () {
   var b = document.getElementById('boot');
-  var B = '<a style="display:inline-block;margin:0 0 14px;padding:11px 22px;border:1px solid rgba(212,176,106,.4);border-radius:999px;color:rgba(240,217,168,.7);font-size:14px;font-family:system-ui;text-decoration:none" href="https://lywbala.github.io/christmas-tree/">进入在线版 ▶</a>';
+  var B = '<a style="display:inline-block;margin:0 0 14px;padding:11px 22px;border:1px solid rgba(212,176,106,.4);border-radius:999px;color:rgba(240,217,168,.7);font-size:14px;font-family:system-ui;text-decoration:none" href="https://lywbala.github.io/christmas-tree/">你的圣诞树 ▶</a>';
   function show(t) { if (b && b.parentNode) b.innerHTML = t; }
   window.addEventListener('error', function (e) {
     if (e.message) show(B + '脚本出错：' + e.message + '<br><span style="opacity:.6">' + String(e.filename || '').slice(-70) + '</span>');
